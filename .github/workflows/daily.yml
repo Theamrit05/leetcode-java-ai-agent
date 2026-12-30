@@ -1,15 +1,11 @@
 name: Daily 10 Random LeetCode Java Solvers
 
 on:
-  schedule:
-    # Primary run at 20:00 IST, automatic fallback at 21:00 IST if the primary schedule is delayed/missed.
-    - cron: "30 14,15 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Prevent overlapping scheduled/manual runs from competing for the same LeetCode session.
 concurrency:
   group: daily-leetcode-java-agent
   cancel-in-progress: false
